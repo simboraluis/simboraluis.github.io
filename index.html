@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simbora Luis — Links &amp; Cupons</title>
+  <meta name="description" content="Links oficiais e cupons de desconto do Simbora Luis.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simbora Luis — Links &amp; Cupons">
+  <meta property="og:description" content="Confira os links oficiais e cupons de desconto do Simbora Luis.">
+  <meta property="og:url" content="https://simboraluis.github.io/">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #181828 0%, #09090d 65%);
+      color: #f4f4f7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 28px 18px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+    .avatar {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6366f1, #22d3ee);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #09090d;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: #a1a1b5;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+    .link-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: #a1a1b5;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-primary {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      background: #ffffff;
+      color: #09090d;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-copy {
+      padding: 12px 14px;
+      background: #1b1b29;
+      color: #e4e4f0;
+      border: 1px solid #303048;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+    .btn-copy:hover {
+      background: #242438;
+      border-color: #4f46e5;
+    }
+    .btn-copy.copied {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #dcfce7;
+    }
+    footer {
+      margin-top: 26px;
+      font-size: 0.8rem;
+      color: #6b6b80;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="avatar" aria-hidden="true">SL</div>
+    <h1>@simboraluis</h1>
+    <p class="subtitle">Links oficiais e cupons de desconto</p>
+
+    <section class="link-card">
+      <span class="badge">Cupom ativo</span>
+      <div class="card-title">Alpha Co — Loja Oficial</div>
+      <p class="card-desc">Compre com desconto automático usando o cupom <strong>ALPSIMBORALUIS</strong>.</p>
+      <div class="actions">
+        <a class="btn-primary" href="/alphaco/">Abrir com desconto</a>
+        <button class="btn-copy" type="button" onclick="copiarCupom(this, 'ALPSIMBORALUIS')">
+          Copiar cupom
+        </button>
+      </div>
+    </section>
+
+    <footer>simboraluis.github.io</footer>
+  </main>
+
+  <script>
+    function copiarCupom(btn, codigo) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codigo).then(function () {
+          mostrarCopiado(btn);
+        }).catch(function () {
+          fallbackCopiar(btn, codigo);
+        });
+      } else {
+        fallbackCopiar(btn, codigo);
+      }
+    }
+
+    function fallbackCopiar(btn, codigo) {
+      var input = document.createElement("input");
+      input.value = codigo;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      mostrarCopiado(btn);
+    }
+
+    function mostrarCopiado(btn) {
+      var textoOriginal = btn.textContent;
+      btn.textContent = "Copiado!";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = textoOriginal;
+        btn.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
